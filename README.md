@@ -78,11 +78,12 @@ from `/api/results` when it opens and every two minutes while it is open.
   on Netlify's CDN for up to five minutes and cleared on every save.
 - **Each save keeps the previous version** in the Blobs store under `history/<slug>/<time>`.
 - **During a tournament, change dates and grounds through the form, not the JSON file.** Saved values take
-  priority over the file.
+  priority over the file. The form stores only matches that differ from the file (since 28-11-2026), so an
+  untouched match still follows later edits to the JSON.
 - **Next tournament:** add `src/data/tournaments/<new-slug>.json` in the same shape, register it in
-  `TOURNAMENTS` in `netlify/functions/results.mts`, point the two pages' imports at it, and update `tournament`
+  `TOURNAMENTS` in `netlify/functions/results.mts`, point the two pages' imports at it (`<path>/index.astro` and a three-line `<path>/update.astro`; the form itself is shared, in `src/components/ResultsUpdate.astro`), and update `tournament`
   in `src/config.ts`. Set `tournament.active` to `false` when nothing is on, to hide the header button.
 
 ## Committing
 
-The repo is **public** (made public 01-10-2026). Netlify's free plan builds a private repo only from pushes by the account that owns the Netlify project, and DK pushes from the Eartheners login as a collaborator. Keep secrets, bank details and personal contact details out of this repo. Commits are authored as the club (local Git config: `Chingkhei Hunba Polo Club`, `chingkheihunbapoloclub@gmail.com`). Work on `preview` (free branch deploys); `main` is production.
+The repo is **public** (made public 01-10-2026). Netlify's free plan builds a private repo only from pushes by the account that owns the Netlify project, and DK pushes from the Eartheners login as a collaborator. Keep secrets, bank details and personal contact details out of this repo. Commits are authored as the club (local Git config name: `Chingkhei Hunba Polo Club`). The club's Gmail stays private: don't write it in this repo, and prefer GitHub's noreply address as the commit email. Work on `preview` (free branch deploys); `main` is production.

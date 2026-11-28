@@ -121,7 +121,7 @@ export const honours: Honour[] = [
   },
   {
     sport: 'equestrian', when: '2018', sortKey: '2018-00',
-    event: 'State equestrian championship (name to confirm)',
+    event: 'State equestrian championship',
     result: 'Overall champions',
     detail: 'Club riders also won junior titles in 2011, 2013, 2014, 2015, 2017 and 2018, and senior titles in 2011, 2014, 2015, 2016, 2017 and 2018.',
     basis: 'club',

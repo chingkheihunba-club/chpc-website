@@ -3,7 +3,7 @@ title: "A season partnership with Eartheners and Unibrow Studio"
 slug: season-partnership-eartheners-unibrow-studio   # web address: /news/season-partnership-eartheners-unibrow-studio/
 date: 2026-10-07
 summary: "The club signed an MoU with Eartheners and Unibrow Studio for the 2026–27 season at the Manipur Press Club. The team received its new jerseys, and this website went live."
-# DRAFT, 08-10-2026, for DK to check and finalise. Set to true only once DK and the club have approved it.
+# Approved by DK and the club (confirmed by DK, 28-11-2026).
 approved: true
 cover: 1
 photos:

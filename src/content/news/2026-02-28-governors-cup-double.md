@@ -3,7 +3,7 @@ title: "Two finals, one afternoon"
 slug: governors-cup-2026-men-women-champions   # web address: /news/governors-cup-2026-men-women-champions/
 date: 2026-02-28
 summary: "On 28 February 2026 at Mapal Kangjeibung, the club played both Governor’s Cup finals, men’s and women’s, and won them both."
-# Added for the preview by DK, 03-10-2026. Record the club's approval before launch.
+# Approved by the club (confirmed by DK, 28-11-2026).
 approved: true
 cover: 1
 photoCaption: "Governor’s Cup finals, Mapal Kangjeibung, 28-02-2026."

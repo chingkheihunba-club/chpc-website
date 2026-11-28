@@ -20,7 +20,7 @@ const stem = (p: string) => p.split('/').pop()!.split('.')[0];
 const photo = Object.entries(photos).find(([p]) => stem(p) === player.id)?.[1].default;
 const extras = Object.entries(photos)
   .filter(([p]) => new RegExp(`^${player.id}-\\d+$`).test(stem(p)))
-  .sort(([a], [b]) => a.localeCompare(b))
+  .sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true }))
   .map(([p, m]) => ({ src: m.default, caption: player.photoCaptions?.[stem(p).split('-').pop()!] ?? '' }));
 const full = async (src: ImageMetadata) => (await getImage({ src, width: Math.min(src.width, 1600), format: 'webp' })).src;
 const mainFull = photo ? await full(photo) : null;

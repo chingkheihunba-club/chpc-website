@@ -87,15 +87,39 @@ const fin = (n: unknown): n is number => typeof n === 'number' && Number.isFinit
 /** Scores are shown for finished matches and for matches in play. */
 const shows = (m: Match) => m.status === 'played' || m.status === 'live';
 
-/** Returns an error message, or '' when the edit is valid. Used by the form and the function. */
-export function checkEdit(id: number, e: any): string {
+/** Drops what a status can't carry: scores on an upcoming or postponed match, a walkover winner on anything but a walkover.
+ *  The form and the function both use it, so what the form shows is exactly what gets saved. */
+export function normEdit(e: Edit): Edit {
+  const c = { ...e };
+  if (c.status !== 'walkover') c.w = null;
+  if (c.status === 'scheduled' || c.status === 'postponed') { c.sa = null; c.sb = null; }
+  return c;
+}
+
+/** True when the edit says the same as the fixture file, so there is nothing to save for that match. */
+export function sameAsFixture(fx: Match, e: Edit) {
+  return JSON.stringify(normEdit(pickEdit(fx))) === JSON.stringify(normEdit(e));
+}
+
+/** A real calendar date in yyyy-mm-dd form (rejects 2026-11-31 and the like). */
+function realDate(iso: string) {
+  if (!/^20\d\d-\d\d-\d\d$/.test(iso)) return false;
+  const [y, m, d] = iso.split('-').map(Number);
+  const t = new Date(Date.UTC(y, m - 1, d));
+  return t.getUTCFullYear() === y && t.getUTCMonth() === m - 1 && t.getUTCDate() === d;
+}
+
+/** Returns an error message, or '' when the edit is valid. Used by the form and the function.
+ *  With the tournament given, the date must also fall near it (30 days before the start to 60 days after the end). */
+export function checkEdit(id: number, e: any, t?: Pick<Tournament, 'start' | 'end'>): string {
   if (!e || typeof e !== 'object') return `Match ${id}: missing.`;
   if (!STATUSES.includes(e.status)) return `Match ${id}: unknown status.`;
   for (const k of ['sa', 'sb'] as const) {
     if (e[k] !== null && !(Number.isInteger(e[k]) && e[k] >= 0 && e[k] <= 99)) return `Match ${id}: scores must be whole numbers from 0 to 99.`;
   }
   if (e.w !== null && e.w !== 'a' && e.w !== 'b') return `Match ${id}: walkover winner must be the first or second team.`;
-  if (typeof e.date !== 'string' || !/^20\d\d-\d\d-\d\d$/.test(e.date)) return `Match ${id}: the date is not valid.`;
+  if (typeof e.date !== 'string' || !realDate(e.date)) return `Match ${id}: the date is not valid.`;
+  if (t && (e.date < addDays(t.start, -30) || e.date > addDays(t.end, 60))) return `Match ${id}: the date ${fmt(e.date)} is too far from the tournament (${fmt(t.start)} to ${fmt(t.end)}).`;
   if (e.ground !== null && !GROUNDS.includes(e.ground)) return `Match ${id}: unknown ground.`;
   if (typeof e.note !== 'string' || e.note.length > 160) return `Match ${id}: the note must be 160 characters or fewer.`;
   if (e.status === 'live' && (!fin(e.sa) || !fin(e.sb))) return `Match ${id}: an ongoing match needs both scores (0 is fine), or set it back to Upcoming.`;
@@ -139,7 +163,8 @@ export function allDates(t: Tournament) {
   const out: string[] = [];
   let d = t.start;
   const last = t.matches.reduce((x, m) => (m.date > x ? m.date : x), t.end);
-  while (d <= last) { out.push(d); d = addDays(d, 1); }
+  // Guard against a bad saved date stretching the day strip for years.
+  for (let n = 0; d <= last && n < 400; n++) { out.push(d); d = addDays(d, 1); }
   return out;
 }
 
@@ -236,7 +261,8 @@ function nextLine(D: Draw, m: Match) {
   const on = D.name(other);
   const opp = on ? `<b>${esc(on)}</b>` : `the winner of ${esc(D.mno(other.from))}`;
   const w = D.win(m);
-  const who = w ? `<b>${esc(D.name(m[w]))}</b> play` : 'Winner plays';
+  const wn = w ? D.name(m[w]) : null;
+  const who = wn ? `<b>${esc(wn)}</b> play` : 'Winner plays';
   return `<p class="tn-next">${who} ${opp} next · ${wd(n.date)} ${fmt(n.date)}, ${esc(D.ground(n))}</p>`;
 }
 

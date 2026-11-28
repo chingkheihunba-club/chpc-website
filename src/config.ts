@@ -23,19 +23,6 @@ export const site = {
   },
 };
 
-export const nav = [
-  { href: '/', label: 'Home' },
-  { href: '/about/', label: 'The Club' },
-  { href: '/team/', label: 'Team' },
-  { href: '/ponies/', label: 'Ponies' },
-  { href: '/honours/', label: 'Honours' },
-  { href: '/season/', label: 'Season' },
-  { href: '/news/', label: 'News' },
-  { href: '/gallery/', label: 'Gallery' },
-  { href: '/partners/', label: 'Partners' },
-  { href: '/contact/', label: 'Contact' },
-];
-
 // The tournament now on. While `active` is true, the header shows a highlighted button
 // (and a bar under the header on phones) linking to the fixtures and results page.
 // Set `active: false` when the tournament is over, or point it at the next one.

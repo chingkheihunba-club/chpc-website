@@ -149,7 +149,7 @@ const picks = await Promise.all(
       </div>
       <div class="photos" data-lightbox>
         {picks.map((p, i) => (
-          <a href={p.full.src} data-caption={p.caption} data-when={p.when}>
+          <a href={p.full.src} data-caption={p.caption} data-when={p.when} aria-label={`Open a larger version: ${p.caption}`}>
             <Image src={p.src} alt={p.alt} widths={[480, 960]} sizes="(max-width: 700px) 100vw, 60vw" loading={i < 2 ? 'eager' : 'lazy'} />
           </a>
         ))}

@@ -4,7 +4,8 @@ import { getCollection } from 'astro:content';
 import { media } from '../../data/media';
 import { Image } from 'astro:assets';
 const posts = (await getCollection('news', ({ data }) => data.approved))
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf() || a.id.localeCompare(b.id));
+const cover = (p: (typeof posts)[number]) => p.data.photos[(p.data.cover ?? 1) - 1] ?? p.data.photos[0];
 const press = [...media].sort((a, b) => b.date.localeCompare(a.date));
 const link = (p: (typeof posts)[number]) => p.data.href ?? `/news/${p.id}/`;
 const fmt = (d: Date) => d.toLocaleDateString('en-GB').replaceAll('/', '-');
@@ -24,7 +25,7 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB').replaceAll('/', '-');
         <ul class="press">
           {posts.map((p) => (
             <li class="club-post">
-              {p.data.photos[0] ? <a class="thumb" href={link(p)}><Image src={p.data.photos[0]} alt="" widths={[360, 600]} sizes="(max-width: 640px) 100vw, 220px" /></a> : <div class="src">Club news</div>}
+              {p.data.photos[0] ? <a class="thumb" href={link(p)}><Image src={cover(p)} alt="" widths={[360, 600]} sizes="(max-width: 640px) 100vw, 220px" /></a> : <div class="src">Club news</div>}
               <div>
                 <time class="post-date">{fmt(p.data.date)}</time>
                 <h3><a href={link(p)}>{p.data.title}</a></h3>
