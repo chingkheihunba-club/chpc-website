@@ -19,7 +19,7 @@
  "times": {
   "1st": "2:00 PM"
  },
- "updated": "2026-11-27T15:45:00+05:30",
+ "updated": "2026-12-03T09:20:28+05:30",
  "notes": [
   "Fixture as published under the name of the Manipur Horse Riding & Polo Association, shared with the club on 25-11-2026. The MHRPA’s invitation to the eight teams is dated 23-11-2026 and signed by Dr. Th. Chaa Mangilal, Hony. Secretary General. Dates can change for reasons beyond the organisers’ control.",
   "A knockout of eight teams. Match numbers 1 to 4 are the quarter-final numbers on the official fixture; Match 5 is the 1st Semi-final, Match 6 the 2nd Semi-final and Match 7 the final. Quarter-final 2 is the opening match, so Match 2 is played first.",
@@ -42,9 +42,9 @@
    "b": {
     "team": "MPSC – A"
    },
-   "status": "scheduled",
-   "sa": null,
-   "sb": null,
+   "status": "played",
+   "sa": 8,
+   "sb": 7,
    "w": null,
    "note": ""
   },
@@ -60,9 +60,9 @@
    "b": {
     "team": "Assam Rifles"
    },
-   "status": "scheduled",
-   "sa": null,
-   "sb": null,
+   "status": "played",
+   "sa": 6,
+   "sb": 7,
    "w": null,
    "note": ""
   },
@@ -78,9 +78,9 @@
    "b": {
     "team": "Tekcham PC"
    },
-   "status": "scheduled",
-   "sa": null,
-   "sb": null,
+   "status": "played",
+   "sa": 6,
+   "sb": 2,
    "w": null,
    "note": ""
   },
@@ -96,9 +96,9 @@
    "b": {
     "team": "Chingkhei Hunba PC"
    },
-   "status": "scheduled",
-   "sa": null,
-   "sb": null,
+   "status": "played",
+   "sa": 2,
+   "sb": 1,
    "w": null,
    "note": "",
    "stale": {
@@ -119,9 +119,9 @@
    "b": {
     "from": 2
    },
-   "status": "scheduled",
-   "sa": null,
-   "sb": null,
+   "status": "played",
+   "sa": 5,
+   "sb": 0,
    "w": null,
    "note": "1st Semi-final"
   },
@@ -137,9 +137,9 @@
    "b": {
     "from": 4
    },
-   "status": "scheduled",
-   "sa": null,
-   "sb": null,
+   "status": "played",
+   "sa": 3,
+   "sb": 6,
    "w": null,
    "note": "2nd Semi-final"
   },
@@ -155,9 +155,9 @@
    "b": {
     "from": 6
    },
-   "status": "scheduled",
-   "sa": null,
-   "sb": null,
+   "status": "played",
+   "sa": 5,
+   "sb": 4,
    "w": null,
    "note": ""
   },
@@ -176,9 +176,9 @@
    "b": {
     "team": "MPSC Women"
    },
-   "status": "scheduled",
-   "sa": null,
-   "sb": null,
+   "status": "played",
+   "sa": 10,
+   "sb": 3,
    "w": null,
    "note": ""
   },
@@ -198,9 +198,9 @@
    "b": {
     "team": "Imphal Riding Club Women"
    },
-   "status": "scheduled",
-   "sa": null,
-   "sb": null,
+   "status": "played",
+   "sa": 1,
+   "sb": 12,
    "w": null,
    "note": ""
   },
@@ -218,9 +218,9 @@
    "b": {
     "from": 8
    },
-   "status": "scheduled",
-   "sa": null,
-   "sb": null,
+   "status": "played",
+   "sa": 10,
+   "sb": 2,
    "w": null,
    "note": ""
   },
@@ -238,9 +238,9 @@
    "b": {
     "from": 10
    },
-   "status": "scheduled",
-   "sa": null,
-   "sb": null,
+   "status": "played",
+   "sa": 3,
+   "sb": 6,
    "w": null,
    "note": ""
   }

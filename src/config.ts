@@ -28,9 +28,10 @@ export const site = {
 // Set `active: false` when the tournament is over, or point it at the next one.
 // N. Hazari 2026 ended on 03-11-2026; /hazari26/ is now its report.
 // 3rd Dr. Ksh. Chourjit Singh Inter District ended on 17-11-2026; /interdistrict26/ is now its report.
-// 33rd Governor’s Cup Invitation, 25-11-2026 to 02-12-2026: /governorscup26/.
+// 33rd Governor’s Cup Invitation ended on 02-12-2026; /governorscup26/ is now its report (button off 03-12-2026).
+// Nothing is on now. For the next tournament, point href and the labels at its page and set active: true.
 export const tournament = {
-  active: true,
+  active: false,
   href: '/governorscup26/',
   navLabel: 'Governor’s Cup 2026',
   barText: 'Governor’s Cup Polo, 25-11-2026 to 02-12-2026',

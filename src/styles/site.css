@@ -656,7 +656,8 @@ ul.tn-more-body { padding-left: 2.1rem; display: grid; gap: .35rem; }
 .rp-bm .ln.club .n { color: var(--red); }
 .rp-bm.final { border: 2px solid var(--red); box-shadow: 0 12px 28px rgba(196,22,28,.12); }
 .rp-bm.final .ln.win .g, .rp-bm.final .ln.win .n { color: var(--red); }
-@media (max-width: 640px) { .rp-bracket { grid-template-columns: 1fr; } .rp-col-ms { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); } }
+.rp-gap { visibility: hidden; }
+@media (max-width: 640px) { .rp-gap { display: none; } .rp-bracket { grid-template-columns: 1fr; } .rp-col-ms { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); } }
 
 .rp-stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap: .7rem; margin: 1.6rem 0 .5rem; }
 .rp-stat { background: var(--navy); color: #fff; border-radius: 14px; padding: 1rem 1.1rem 1.05rem; }

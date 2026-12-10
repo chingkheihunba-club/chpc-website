@@ -27,6 +27,7 @@
 /interdistrict    /interdistrict26/   301
 
 # 33rd Governor's Cup Invitation 2026 (25-11-2026): short address /governorscup26/
+# Over (02-12-2026); /governorscup26/ is now its report. /tournament/ keeps pointing here until the next tournament starts.
 /governorscup/    /governorscup26/    301
 /governorscup     /governorscup26/    301
 /tournament/      /governorscup26/    302
