@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import ResultsUpdate from '../../components/ResultsUpdate.astro';
+import fixture from '../../data/tournaments/dgar-2026.json';
+import type { Tournament } from '../../lib/tournament';
+
+// Private page for entering scores (form in src/components/ResultsUpdate.astro).
+const t = fixture as Tournament;
+---
+<Base title={`Update results: ${t.short}`} description="Score entry for the club's tournament page." noindex>
+  <ResultsUpdate t={t} />
+</Base>

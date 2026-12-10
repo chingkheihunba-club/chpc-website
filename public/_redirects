@@ -26,9 +26,12 @@
 /interdistrict/   /interdistrict26/   301
 /interdistrict    /interdistrict26/   301
 
-# 33rd Governor's Cup Invitation 2026 (25-11-2026): short address /governorscup26/
-# Over (02-12-2026); /governorscup26/ is now its report. /tournament/ keeps pointing here until the next tournament starts.
+# 33rd Governor's Cup Invitation 2026 (25-11-2026 to 02-12-2026): short address /governorscup26/
 /governorscup/    /governorscup26/    301
 /governorscup     /governorscup26/    301
-/tournament/      /governorscup26/    302
-/tournament       /governorscup26/    302
+
+# 3rd DGAR Men's & Women's Polo Championship (10-12-2026 to 05-01-2027): live fixtures & scores at /dgar26/
+/dgar/            /dgar26/            301
+/dgar             /dgar26/            301
+/tournament/      /dgar26/            302
+/tournament       /dgar26/            302

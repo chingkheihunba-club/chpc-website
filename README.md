@@ -25,7 +25,7 @@ npm run preview    # serve the built site locally
 | Honours (on The Club page) | `src/data/honours.ts` |
 | Press coverage (News page and Home) | `src/data/media.ts` |
 | Season calendar | `src/data/season.ts` |
-| Tournament fixtures and results (past: `/governorscup26/`, `/interdistrict26/`, `/hazari26/`) | `src/data/tournaments/<slug>.json`, `src/lib/tournament.ts`; header button in `src/config.ts` (`tournament`) |
+| Tournament fixtures and results (live: `/dgar26/`, past: `/governorscup26/`, `/interdistrict26/`, `/hazari26/`) | `src/data/tournaments/<slug>.json`, `src/lib/tournament.ts`, `src/lib/dgar-view.ts`; header button in `src/config.ts` (`tournament`) |
 | Gallery photos | `src/data/gallery.ts`; files in `src/assets/photos/` |
 | Club news and stories (one Markdown file per post) | `src/content/news/` |
 | Pages | `src/pages/` |
@@ -57,9 +57,9 @@ The GitHub repo, Netlify site and domain belong to the club, registered under th
 
 ## Tournament results (no rebuild needed)
 
-**Nothing is on now** (`tournament.active` is `false`, so the header button is gone, since 03-12-2026).
+**3rd DGAR Men’s & Women’s Polo Championship is on (`10-12-2026` to `05-01-2027`).** `tournament.active` in `src/config.ts` is `true`, pointing to `/dgar26/`, `/dgar/` redirects there, and `/tournament/` temporarily points there (`302`). The fixture data (`35` men’s teams across `34` knockout matches plus `5` women’s teams across `10` league matches and final, labelled `W1`–`W11`) lives in `src/data/tournaments/dgar-2026.json`, with interactive views (schedule, 6-round men’s bracket, women’s league standings, WhatsApp/text & 1080×1080 PNG match card sharing) in `src/lib/dgar-view.ts` and `src/pages/dgar26/index.astro`. Score entry uses the existing `RESULTS_ADMIN_KEY` at `/dgar26/update/` via `/api/results`.
 
-**Governor’s Cup 2026 is over (finals 02-12-2026).** `/governorscup26/` is now a static tournament report (champions X-Polo Club, 5–4 over MPSC – B; women’s champions Assam Rifles Women, 6–3 over Imphal Riding Club Women; the story, both brackets and all 11 results), built from `src/data/tournaments/governors-cup-2026.json` (final scores copied in from the live store on 03-12-2026). `/tournament/` and `/governorscup/` still lead there. Listed on News and Home through `src/content/news/2026-12-03-governors-cup-2026-champions.md`. The women’s matches are 8 to 11 in the JSON, shown as W1 to W4 (`label`, `div: "women"`).
+**Governor’s Cup 2026 is over (finals 02-12-2026).** `/governorscup26/` is now a static tournament report (champions X-Polo Club, 5–4 over MPSC – B; women’s champions Assam Rifles Women, 6–3 over Imphal Riding Club Women; the story, both brackets and all 11 results), built from `src/data/tournaments/governors-cup-2026.json` (final scores copied in from the live store on 03-12-2026). `/governorscup/` still leads there. Listed on News and Home through `src/content/news/2026-12-03-governors-cup-2026-champions.md`. The women’s matches are 8 to 11 in the JSON, shown as W1 to W4 (`label`, `div: "women"`).
 
 **Inter District 2026 is over (final 17-11-2026).** `/interdistrict26/` is now a static tournament report (champions X-Polo Club, 5–3 over Thangmeiband Youth PC; the story, teams by district, bracket and all 11 results), built from `src/data/tournaments/interdistrict-2026.json` (final scores copied in from the live store on 25-11-2026). Listed on News and Home through `src/content/news/2026-11-25-interdistrict-2026-champions.md`.
 

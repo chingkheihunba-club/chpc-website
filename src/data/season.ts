@@ -19,7 +19,7 @@ export const season = {
     { tournament: '39th N. Hazari & Dr. N. Tombi State Polo Tournament', dates: '12-10-2026 to 03-11-2026', venue: 'Imphal Polo Ground (Mapal Kangjeibung)', result: 'Club reached the quarter-finals. Won by Assam Rifles – A', firstMatch: '27-10-2026', link: '/hazari26/', linkLabel: 'Tournament report and results' },
     { tournament: '3rd Dr. Ksh. Chourjit Singh Inter District Polo Tournament', dates: '08-11-2026 to 17-11-2026', venue: 'Imphal Polo Ground (Mapal Kangjeibung)', result: 'Club reached the quarter-finals. Won by X-Polo Club', firstMatch: '08-11-2026', link: '/interdistrict26/', linkLabel: 'Tournament report and results' },
     { tournament: '33rd Governor’s Cup Invitation Polo Tournament', dates: '25-11-2026 to 02-12-2026', venue: 'Imphal Polo Ground (Mapal Kangjeibung)', result: 'Club reached the quarter-finals. Won by X-Polo Club', firstMatch: '27-11-2026', link: '/governorscup26/', linkLabel: 'Tournament report and results' },
-    { tournament: 'DGAR Men & Women Polo Championship', dates: '', venue: '', result: '' },
+    { tournament: '3rd DGAR Men’s & Women’s Polo Championship', dates: '10-12-2026 to 05-01-2027', venue: '', result: '', firstMatch: '12-12-2026 (B) · 17-12-2026 (A)', link: '/dgar26/' },
     { tournament: 'District Level Polo Tournament', dates: '', venue: '', result: '' },
     { tournament: 'Yairipok Polo Tournament', dates: '', venue: '', result: '' },
   ] as Fixture[],

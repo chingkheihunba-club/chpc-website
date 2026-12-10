@@ -1,7 +1,7 @@
 // Tournament results, stored in Netlify Blobs so they go live without a new build.
 //
-//   GET  /api/results?t=governors-cup-2026 → the saved results (public; cached on Netlify's CDN)
-//   POST /api/results                 → save results from the update form (e.g. /governorscup26/update/) (needs the update key);
+//   GET  /api/results?t=dgar-2026     → the saved results (public; cached on Netlify's CDN)
+//   POST /api/results                 → save results from the update form (e.g. /dgar26/update/) (needs the update key);
 //                                       the form sends only matches that differ from the fixture file, and the save replaces
 //                                       the stored set, so unchanged matches keep following the file;
 //                                       {action: 'undo'} goes back to the previous save
@@ -15,6 +15,7 @@ import { createHash, timingSafeEqual } from 'node:crypto';
 import hazari2026 from '../../src/data/tournaments/hazari-2026.json';
 import interdistrict2026 from '../../src/data/tournaments/interdistrict-2026.json';
 import governorsCup2026 from '../../src/data/tournaments/governors-cup-2026.json';
+import dgar2026 from '../../src/data/tournaments/dgar-2026.json';
 import { checkEdit, pickEdit, normEdit, merge, Draw, type Live, type Tournament } from '../../src/lib/tournament';
 
 // Every tournament that can take results. Add the next one here.
@@ -22,6 +23,7 @@ const TOURNAMENTS: Record<string, Tournament> = {
   'hazari-2026': hazari2026 as Tournament,
   'interdistrict-2026': interdistrict2026 as Tournament,
   'governors-cup-2026': governorsCup2026 as Tournament,
+  'dgar-2026': dgar2026 as Tournament,
 };
 
 const store = () => getStore({ name: 'tournament-results', consistency: 'strong' });
@@ -115,11 +117,11 @@ export default async (req: Request) => {
     if (err) return json({ error: err }, 400);
     matches[String(m.id)] = clean;
   }
-  // A result can't be entered before both teams are known (the earlier match decides one of them).
+  // A result can't be entered before both teams are known (the earlier match or league decides them).
   const D = new Draw(merge(fx, { updated: null, matches }));
   for (const m of D.t.matches) {
-    if ((m.status === 'played' || m.status === 'live' || m.status === 'walkover') && (!D.name(m.a) || !D.name(m.b)))
-      return json({ error: `${D.mno(m.id)}: both teams aren’t known yet. Enter the result of the earlier match first.` }, 400);
+    if ((m.status === 'played' || m.status === 'live' || m.status === 'walkover') && (!D.slotName(m, 'a') || !D.slotName(m, 'b')))
+      return json({ error: `${D.mno(m.id)}: both teams aren’t known yet. Enter the earlier results first.` }, 400);
   }
 
   const next: Live = { updated: new Date().toISOString(), matches };

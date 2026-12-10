@@ -475,12 +475,11 @@ p { margin: 0 0 1rem; max-width: 68ch; }
 
 /* Highlighted tournament button in the header, and its mobile bar */
 .nav a { white-space: nowrap; }
-@media (max-width: 1120px) { .nav a { padding-left: .5rem; padding-right: .5rem; font-size: .9rem; } }
 .nav a.nav-cta { background: var(--navy); color: #fff; box-shadow: inset 0 0 0 2px rgba(255,255,255,.35); margin-left: .35rem; }
 .nav a.nav-cta:hover { background: #fff; color: var(--navy); }
 .nav a.nav-cta[aria-current='page'] { background: #fff; color: var(--red); box-shadow: none; }
 .cta-bar { display: none; }
-@media (max-width: 900px) {
+@media (max-width: 1000px) {
   .cta-bar { display: block; background: var(--navy); color: #fff; text-decoration: none; }
   .cta-bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding-top: .65rem; padding-bottom: .65rem; }
   .cta-bar span { font-size: .9rem; color: rgba(255,255,255,.85); }
@@ -701,3 +700,105 @@ ul.tn-more-body { padding-left: 2.1rem; display: grid; gap: .35rem; }
 .rp-notes { margin-top: 2rem; font-size: .9rem; color: var(--ink-soft); }
 .rp-notes p { max-width: 90ch; margin-bottom: .6rem; }
 .rp-notes b { color: var(--ink); }
+
+[hidden] { display: none !important; }
+
+/* Multi-side CHPC panel, Women badge, and match-card share footer */
+.tn-club-sides { display: grid; gap: 12px; }
+.tn-club-side { border-top: 1px solid rgba(255,255,255,.22); padding-top: 10px; display: grid; gap: 6px; }
+.tn-side-lbl { margin: 0; font-size: .72rem !important; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.85) !important; }
+.tn-club-side .tn-big { font-size: clamp(2.1rem, 4.2vw, 2.9rem); line-height: .88; }
+.tn-club-side .tn-big small { font-size: .95rem; margin-top: .25rem; }
+.tn-club-live { font-size: .9rem; margin: 0; }
+.tn-pill.women { background: #e8edff; color: var(--royal); box-shadow: none; }
+.tn-card-foot { margin-top: auto; padding-top: 6px; display: flex; justify-content: flex-end; }
+.tn-card-share { border: 0; border-radius: 999px; background: var(--sky); color: var(--navy); padding: .34rem .8rem; font: inherit; font-size: .8rem; font-weight: 700; cursor: pointer; }
+.tn-card-share:hover { background: var(--navy); color: #fff; }
+.up-filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+/* ---------- DGAR 2026-27 view tabs, bracket, women's league & share hub (/dgar26/) ---------- */
+.dg-views { background: var(--navy); border-top: 1px solid rgba(255,255,255,.14); color: #fff; }
+.dg-views-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; padding-top: 12px; padding-bottom: 14px; }
+.dg-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.dg-tab { border: 0; border-radius: 999px; padding: .5rem 1.05rem; font: inherit; font-size: .92rem; font-weight: 700; cursor: pointer;
+  background: rgba(255,255,255,.1); color: rgba(255,255,255,.9); transition: background .15s, color .15s; }
+.dg-tab:hover { background: rgba(255,255,255,.2); color: #fff; }
+.dg-tab.is-active { background: var(--red); color: #fff; }
+.dg-div-filter { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.dg-div-filter .tn-btn.line { background: transparent; color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.4); }
+.dg-div-filter .tn-btn.line:hover { box-shadow: inset 0 0 0 1.5px #fff; }
+
+.dg-panel-sec { padding: 28px 0 60px; }
+.dg-sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px 24px; margin-bottom: 20px; }
+.dg-sec-head h2 { font-size: clamp(2rem, 4.5vw, 3rem); text-transform: uppercase; line-height: .94; margin: 0 0 .35rem; }
+.dg-sec-head p { margin: 0; color: var(--ink-soft); max-width: 68ch; }
+.dg-hl-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.dg-subh { font-size: clamp(1.5rem, 3vw, 2rem); text-transform: uppercase; margin: 28px 0 8px; }
+.dg-subp { margin: 0 0 14px; color: var(--ink-soft); }
+
+/* 35-team Men's bracket: 6 columns aligned by binary feeder tree */
+.dg-bracket-scroll { overflow-x: auto; padding-bottom: 14px; scrollbar-width: thin; }
+.dg-bracket { display: grid; grid-template-columns: repeat(6, minmax(192px, 1fr)); gap: 18px; min-width: 1240px; align-items: stretch; }
+.dg-b-col { display: flex; flex-direction: column; min-width: 0; }
+.dg-b-ch { margin: 0 0 10px; font-size: .74rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--navy); background: #fff; padding: .42rem .7rem; border-radius: 8px; border: 1px solid var(--rule); text-align: center; }
+.dg-b-ms { flex: 1; display: grid; gap: 8px 0; align-items: center; }
+.dg-b-c0 .dg-b-ms, .dg-b-c1 .dg-b-ms { grid-template-rows: repeat(16, minmax(68px, 1fr)); }
+.dg-b-c2 .dg-b-ms { grid-template-rows: repeat(8, 1fr); }
+.dg-b-c3 .dg-b-ms { grid-template-rows: repeat(4, 1fr); }
+.dg-b-c4 .dg-b-ms { grid-template-rows: repeat(2, 1fr); }
+.dg-b-c5 .dg-b-ms { grid-template-rows: 1fr; }
+.dg-b-gap { min-height: 1px; visibility: hidden; pointer-events: none; }
+.dg-bn { width: 100%; text-align: left; font: inherit; background: #fff; border: 1px solid var(--rule); border-radius: 10px; padding: 7px 9px; cursor: pointer; display: grid; gap: 3px; transition: border-color .15s, box-shadow .15s; }
+.dg-bn:hover { border-color: var(--navy); box-shadow: 0 6px 16px rgba(15,31,61,.1); }
+.dg-bn.is-club { border-color: var(--red); box-shadow: inset 0 0 0 1px var(--red); }
+.dg-bn.is-live { border-left: 4px solid var(--red); }
+.dg-bn.final { border: 2px solid var(--red); background: #fff; box-shadow: 0 10px 24px rgba(196,22,28,.12); }
+.dg-bn-meta { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: .68rem; font-weight: 700; color: var(--ink-soft); }
+.dg-live-dot { color: var(--red); text-transform: uppercase; letter-spacing: .06em; }
+.dg-bn-ln { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; font-size: .82rem; line-height: 1.25; }
+.dg-bn-ln .n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; color: var(--ink); }
+.dg-bn-ln.tbd .n { font-weight: 400; color: var(--ink-soft); font-style: italic; }
+.dg-bn-ln.win .n { font-weight: 800; color: var(--navy); }
+.dg-bn-ln.lose .n, .dg-bn-ln.lose .g { color: var(--ink-soft); font-weight: 500; }
+.dg-bn-ln.club .n, .dg-bn-ln.club .g { color: var(--red); }
+.dg-bn-ln.hl { background: #fff1f1; border-radius: 4px; padding: 0 4px; margin: 0 -4px; }
+.dg-bn-ln .g { font-family: var(--display); font-weight: 900; font-size: 1.05rem; line-height: 1; font-variant-numeric: tabular-nums; flex: none; }
+
+/* Women's round-robin league standings & final */
+.dg-league-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(290px, 1fr); gap: 18px; align-items: start; }
+@media (max-width: 900px) { .dg-league-grid { grid-template-columns: 1fr; } }
+.dg-table-card, .dg-final-card, .dg-share-card { background: #fff; border-radius: 16px; padding: 18px 20px; border: 1px solid var(--rule); }
+.dg-table-card h3, .dg-final-card h3, .dg-share-card h3 { font-size: 1.55rem; text-transform: uppercase; margin: 0 0 12px; }
+.dg-table { width: 100%; border-collapse: collapse; font-size: .95rem; font-variant-numeric: tabular-nums; }
+.dg-table th, .dg-table td { padding: .55rem .5rem; text-align: right; border-top: 1px solid var(--rule); white-space: nowrap; }
+.dg-table th { border-top: 0; font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
+.dg-table th:nth-child(1), .dg-table td:nth-child(1) { text-align: center; width: 28px; }
+.dg-table th:nth-child(2), .dg-table td:nth-child(2) { text-align: left; white-space: normal; }
+.dg-table tr.top2 { background: #fdf3f4; }
+.dg-table tr.top2 .pos { color: var(--red); font-weight: 800; }
+.dg-table .tm { font-weight: 700; color: var(--navy); }
+.dg-table .pts { font-weight: 800; color: var(--navy); }
+.dg-table-note { margin: 12px 0 0; font-size: .85rem; color: var(--ink-soft); max-width: none; }
+.dg-final-card .tn-match { border: 2px solid var(--red); }
+
+/* Share hub & 1080x1080 match card dialog */
+.dg-share-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 820px) { .dg-share-grid { grid-template-columns: 1fr; } }
+.dg-share-card p { margin: 0 0 14px; color: var(--ink-soft); }
+.dg-share-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.dg-share-status { margin: 10px 0 0 !important; min-height: 1.2em; font-weight: 600; color: var(--royal) !important; }
+.dg-chpc-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.dg-chpc-list li { display: grid; gap: 2px; padding-top: 10px; border-top: 1px solid var(--rule); }
+.dg-chpc-list li:first-child { border-top: 0; padding-top: 0; }
+.dg-chpc-list b { color: var(--red); font-size: .95rem; }
+.dg-chpc-list span { color: var(--ink); font-size: .92rem; }
+
+.dg-dlg { border: 0; border-radius: 18px; padding: 18px; width: min(500px, calc(100vw - 24px)); background: #fff; box-shadow: 0 28px 70px rgba(15,31,61,.35); }
+.dg-dlg::backdrop { background: rgba(15,31,61,.72); backdrop-filter: blur(3px); }
+.dg-dlg-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+.dg-dlg-head h2 { margin: 0; font-size: 1.7rem; text-transform: uppercase; }
+.dg-dlg-close { width: 36px; height: 36px; border: 0; border-radius: 999px; background: var(--sky); color: var(--navy); font-size: 1.4rem; line-height: 1; cursor: pointer; }
+.dg-dlg-close:hover { background: var(--navy); color: #fff; }
+#dg-card-canvas { display: block; width: 100%; height: auto; border-radius: 12px; background: var(--navy); }
+.dg-dlg-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; align-items: center; }
+.dg-dlg-actions .tn-copied { margin-left: auto; }

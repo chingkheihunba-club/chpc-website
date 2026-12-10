@@ -1,0 +1,413 @@
+---
+import Base from '../../layouts/Base.astro';
+import fixture from '../../data/tournaments/dgar-2026.json';
+import { render, todayIST, fmt, type Tournament } from '../../lib/tournament';
+import { renderBracket, renderWomenLeague, renderShareHub } from '../../lib/dgar-view';
+import { site } from '../../config';
+
+// The fixture is baked in at build time. Scores entered through /dgar26/update/
+// are fetched from /api/results when the page opens, so results go live without a build.
+const t = fixture as Tournament;
+const today = todayIST();
+const html = render(t, { today, team: '', share: true });
+const bracketHtml = renderBracket(t, '');
+const womenHtml = renderWomenLeague(t, today);
+const shareHtml = renderShareHub(t, today);
+const json = JSON.stringify(t).replace(/</g, '\\u003c');
+const teams = (div: string) => new Set(t.matches.filter((m) => (m.div || '') === div).flatMap((m) => [m.a.team, m.b.team]).filter(Boolean)).size;
+---
+<Base
+  title={`${t.short} fixtures and results`}
+  description={`Day-by-day fixtures, bracket, women’s league standings and live results for the ${t.name}, ${fmt(t.start)} to ${fmt(t.end)}.`}
+>
+  <section class="page-head tn-head">
+    <div class="wrap">
+      <p class="tn-eyebrow">{t.edition} · {t.organiser}</p>
+      <h1>{t.titleLines.map((l) => <span>{l} </span>)}<span class="tn-yr">{t.year}</span></h1>
+      <ul class="tn-facts">
+        <li><b>{fmt(t.start)}</b> to <b>{fmt(t.end)}</b></li>
+        {t.also && <li>{t.also}</li>}
+        <li>{teams('')} men’s teams, {teams('women')} women’s teams · {t.matches.length} matches</li>
+        <li>{t.report}</li>
+      </ul>
+      <div class="tn-info">
+        <p class="tn-disclaimer"><b>Not the official record.</b> The fixture and results announced by the {t.organiser} are final.</p>
+        <div class="tn-toggles">
+          <details class="tn-more">
+            <summary>About this page</summary>
+            <div class="tn-more-body">
+              <p>This page follows the 3rd DGAR Men’s &amp; Women’s Polo Championship day by day: who plays whom, at which match slot, the men’s 35-team knockout bracket and the women’s 5-team league table.</p>
+              <p>Chingkhei Hunba Polo Club fields two men’s sides (CHPC – A and CHPC – B) and keeps this page as a voluntary effort for players and polo lovers. If you spot a mistake, please <a href={site.social.instagram} target="_blank" rel="noopener">message the club on Instagram</a> or use the <a href="/contact/">contact page</a>.</p>
+            </div>
+          </details>
+          <details class="tn-more">
+            <summary>How to use &amp; share</summary>
+            <ul class="tn-more-body">
+              <li><b>Today</b>, <b>Latest results</b> and <b>Chingkhei Hunba PC (A &amp; B)</b> sit at the top.</li>
+              <li>Switch views between <b>Schedule</b>, <b>Men’s bracket</b>, <b>Women’s league</b> and <b>Share &amp; CHPC</b>.</li>
+              <li>Type a team’s name under <b>Follow</b> (including “CHPC”) to see only its path.</li>
+              <li>Tap <b>Share card</b> on any match to download or share a Chingkhei Hunba Polo Club matchday PNG, or <b>Copy as text</b> for WhatsApp and Instagram captions.</li>
+              <li>The page checks for new scores every two minutes while open, and every 30 seconds while a match is ongoing.</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="dg-panels">
+    <div id="tn-root" data-slug={t.slug} set:html={html} />
+  </div>
+
+  <nav class="dg-views" aria-label="Tournament views">
+    <div class="wrap dg-views-inner">
+      <div class="dg-tabs" role="tablist" aria-label="Tournament sections">
+        <button type="button" class="dg-tab is-active" role="tab" aria-selected="true" data-view="schedule">Schedule</button>
+        <button type="button" class="dg-tab" role="tab" aria-selected="false" data-view="bracket">Men’s bracket</button>
+        <button type="button" class="dg-tab" role="tab" aria-selected="false" data-view="women">Women’s league</button>
+        <button type="button" class="dg-tab" role="tab" aria-selected="false" data-view="share">Share &amp; CHPC</button>
+      </div>
+      <div class="dg-div-filter" id="dg-div-filter" role="group" aria-label="Filter schedule by competition">
+        <button type="button" class="tn-btn red" data-div="">All</button>
+        <button type="button" class="tn-btn line" data-div="men">Men</button>
+        <button type="button" class="tn-btn line" data-div="women">Women</button>
+      </div>
+    </div>
+  </nav>
+
+  <section class="section section--sky dg-panel-sec" id="dg-view-bracket" hidden>
+    <div class="wrap" id="dg-bracket-root" set:html={bracketHtml} />
+  </section>
+
+  <section class="section section--sky dg-panel-sec" id="dg-view-women" hidden>
+    <div class="wrap" id="dg-women-root" set:html={womenHtml} />
+  </section>
+
+  <section class="section section--sky dg-panel-sec" id="dg-view-share" hidden>
+    <div class="wrap" id="dg-share-root" set:html={shareHtml} />
+  </section>
+
+  <dialog class="dg-dlg" id="dg-share-dlg" aria-label="Share match card">
+    <div class="dg-dlg-head">
+      <h2>Match card</h2>
+      <button type="button" class="dg-dlg-close" aria-label="Close">×</button>
+    </div>
+    <canvas id="dg-card-canvas" width="1080" height="1080"></canvas>
+    <div class="dg-dlg-actions">
+      <button type="button" class="tn-btn red" id="dg-dl-png">Download PNG</button>
+      <button type="button" class="tn-btn line" id="dg-web-share" hidden>Share image</button>
+      <button type="button" class="tn-btn line" id="dg-copy-match">Copy text</button>
+    </div>
+    <p class="tn-copied dg-dlg-msg" id="dg-dlg-msg" aria-live="polite"></p>
+  </dialog>
+
+  <script type="application/json" id="tn-fixture" set:html={json} />
+</Base>
+
+<script>
+  import { render, merge, dayText, todayIST, findTeams, esc, type Tournament, type Live, type Match } from '../../lib/tournament';
+  import { renderBracket, renderWomenLeague, renderShareHub, drawMatchCard, matchShareText, standingsText, chpcFixturesText } from '../../lib/dgar-view';
+
+  const root = document.getElementById('tn-root')!;
+  const bracketRoot = document.getElementById('dg-bracket-root')!;
+  const womenRoot = document.getElementById('dg-women-root')!;
+  const shareRoot = document.getElementById('dg-share-root')!;
+  const divFilterEl = document.getElementById('dg-div-filter')!;
+  const slug = root.dataset.slug!;
+  const fixture: Tournament = JSON.parse(document.getElementById('tn-fixture')!.textContent || '{}');
+
+  let live: Live | null = null;
+  let team = '';
+  let view: 'schedule' | 'bracket' | 'women' | 'share' = 'schedule';
+  let divFilter: '' | 'men' | 'women' = '';
+  let hlTeam = '';
+  try { team = localStorage.getItem(`tn-team-${slug}`) || ''; } catch {}
+
+  const current = () => merge(fixture, live);
+
+  function setHeaderOffset() {
+    const h = document.querySelector('.site-header') as HTMLElement | null;
+    document.documentElement.style.setProperty('--hdr-h', `${h ? h.offsetHeight : 81}px`);
+  }
+
+  // Place the view switcher bar right between .tn-live (command deck) and .tn-strip (schedule controls)
+  const viewsNav = document.querySelector('.dg-views') as HTMLElement;
+  function placeViewBar() {
+    const strip = root.querySelector('.tn-strip');
+    if (strip && viewsNav && viewsNav.nextElementSibling !== strip) {
+      strip.parentElement!.insertBefore(viewsNav, strip);
+    }
+  }
+
+  let drawn = false;
+  function draw() {
+    const t = current();
+    const today = todayIST();
+    const days = document.getElementById('tn-days');
+    const keep = drawn && days ? days.scrollLeft : null;
+    drawn = true;
+
+    root.innerHTML = render(t, { today, team, share: true, divFilter });
+    placeViewBar();
+    bracketRoot.innerHTML = renderBracket(t, hlTeam);
+    womenRoot.innerHTML = renderWomenLeague(t, today);
+    shareRoot.innerHTML = renderShareHub(t, today);
+    applyViewVisibility();
+
+    const nd = document.getElementById('tn-days');
+    if (nd) {
+      const tc = nd.querySelector('.today') as HTMLElement | null;
+      if (keep !== null) nd.scrollLeft = keep;
+      else if (tc) nd.scrollLeft = Math.max(0, tc.offsetLeft - nd.offsetLeft - 60);
+    }
+  }
+
+  function applyViewVisibility() {
+    const strip = root.querySelector('.tn-strip') as HTMLElement | null;
+    const listSec = root.querySelector('.tn-list') as HTMLElement | null;
+    if (strip) strip.hidden = view !== 'schedule';
+    if (listSec) listSec.hidden = view !== 'schedule';
+    divFilterEl.hidden = view !== 'schedule';
+    document.getElementById('dg-view-bracket')!.hidden = view !== 'bracket';
+    document.getElementById('dg-view-women')!.hidden = view !== 'women';
+    document.getElementById('dg-view-share')!.hidden = view !== 'share';
+    viewsNav.querySelectorAll<HTMLButtonElement>('[data-view]').forEach((b) => {
+      const active = b.dataset.view === view;
+      b.classList.toggle('is-active', active);
+      b.setAttribute('aria-selected', String(active));
+    });
+  }
+
+  function setView(nextView: typeof view) {
+    view = nextView;
+    applyViewVisibility();
+  }
+
+  async function refresh() {
+    try {
+      const r = await fetch(`/api/results?t=${encodeURIComponent(slug)}`, { headers: { accept: 'application/json' } });
+      if (!r.ok) return;
+      const data = await r.json();
+      if (data && data.matches) {
+        const changed = JSON.stringify(data) !== JSON.stringify(live);
+        live = data;
+        if (changed) draw();
+      }
+    } catch {}
+  }
+
+  function setTeam(v: string) {
+    team = v;
+    try { localStorage.setItem(`tn-team-${slug}`, team); } catch {}
+    if (view !== 'schedule') view = 'schedule';
+    draw();
+    document.querySelector('.tn-strip')?.scrollIntoView({ block: 'start' });
+  }
+
+  async function copyText(text: string, out?: HTMLElement | null) {
+    const done = (ok: boolean) => { if (out) out.textContent = ok ? 'Copied' : 'Could not copy'; };
+    const fallback = () => {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      let ok = false; try { ok = document.execCommand('copy'); } catch {}
+      ta.remove(); done(ok);
+    };
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => done(true), fallback); else fallback();
+  }
+
+  // Match card dialog
+  const dlg = document.getElementById('dg-share-dlg') as HTMLDialogElement;
+  const canvas = document.getElementById('dg-card-canvas') as HTMLCanvasElement;
+  const dlgMsg = document.getElementById('dg-dlg-msg')!;
+  const webShareBtn = document.getElementById('dg-web-share') as HTMLButtonElement;
+  let activeShareMatch: Match | null = null;
+
+  async function openShareCard(matchId: number) {
+    const t = current();
+    const m = t.matches.find((x) => x.id === matchId);
+    if (!m) return;
+    activeShareMatch = m;
+    dlgMsg.textContent = '';
+    dlg.showModal();
+    await drawMatchCard(canvas, t, m);
+    if (typeof navigator.share === 'function' && typeof navigator.canShare === 'function') {
+      try {
+        const probe = new File([new Blob(['x'], { type: 'image/png' })], 'test.png', { type: 'image/png' });
+        webShareBtn.hidden = !navigator.canShare({ files: [probe] });
+      } catch { webShareBtn.hidden = true; }
+    }
+  }
+
+  dlg.querySelector('.dg-dlg-close')!.addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  document.getElementById('dg-dl-png')!.addEventListener('click', () => {
+    if (!activeShareMatch) return;
+    const url = canvas.toDataURL('image/png');
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `chpc-dgar26-match-${activeShareMatch.label || activeShareMatch.id}.png`;
+    a.click();
+    dlgMsg.textContent = 'Saved PNG card.';
+  });
+  webShareBtn.addEventListener('click', async () => {
+    if (!activeShareMatch) return;
+    const t = current();
+    canvas.toBlob(async (blob) => {
+      if (!blob) return;
+      const file = new File([blob], `chpc-dgar26-match-${activeShareMatch!.label || activeShareMatch!.id}.png`, { type: 'image/png' });
+      try {
+        await navigator.share({
+          files: [file],
+          title: `${t.short} · Match ${activeShareMatch!.label || activeShareMatch!.id}`,
+          text: matchShareText(t, activeShareMatch!),
+        });
+      } catch {}
+    }, 'image/png');
+  });
+  document.getElementById('dg-copy-match')!.addEventListener('click', () => {
+    if (!activeShareMatch) return;
+    copyText(matchShareText(current(), activeShareMatch), dlgMsg);
+  });
+
+  // View & competition filter interactions
+  viewsNav.addEventListener('click', (e) => {
+    const tab = (e.target as HTMLElement).closest('[data-view]') as HTMLElement | null;
+    if (tab) { setView(tab.dataset.view as typeof view); return; }
+    const df = (e.target as HTMLElement).closest('[data-div]') as HTMLElement | null;
+    if (df) {
+      divFilter = (df.dataset.div as typeof divFilter) || '';
+      divFilterEl.querySelectorAll<HTMLButtonElement>('[data-div]').forEach((b) => {
+        b.className = `tn-btn ${b.dataset.div === divFilter ? 'red' : 'line'}`;
+      });
+      draw();
+    }
+  });
+
+  // Shared click delegation across command deck, schedule, bracket, women's league, and share hub
+  document.addEventListener('click', async (e) => {
+    const target = e.target as HTMLElement;
+    const jump = target.closest('[data-jump]') as HTMLElement | null;
+    if (jump && jump.dataset.jump !== undefined) {
+      if (view !== 'schedule') setView('schedule');
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      document.getElementById(`d-${jump.dataset.jump}`)?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      return;
+    }
+    const follow = target.closest('[data-follow]') as HTMLElement | null;
+    if (follow && follow.dataset.follow !== undefined) { setTeam(follow.dataset.follow); return; }
+
+    const hl = target.closest('[data-hl]') as HTMLElement | null;
+    if (hl && hl.dataset.hl !== undefined) {
+      hlTeam = hl.dataset.hl;
+      bracketRoot.innerHTML = renderBracket(current(), hlTeam);
+      return;
+    }
+
+    const shareMatch = target.closest('[data-share-match]') as HTMLElement | null;
+    if (shareMatch) { openShareCard(Number(shareMatch.dataset.shareMatch)); return; }
+
+    const shareDay = target.closest('[data-share-day]') as HTMLElement | null;
+    if (shareDay) {
+      const d = shareDay.dataset.shareDay!;
+      const text = dayText(current(), d, team);
+      if (typeof navigator.share === 'function') {
+        try { await navigator.share({ title: current().name, text, url: location.href }); return; } catch {}
+      }
+      copyText(text, document.getElementById(`cp-${d}`));
+      return;
+    }
+
+    const copyBtn = target.closest('[data-copy]') as HTMLElement | null;
+    if (copyBtn && copyBtn.dataset.copy) {
+      const d = copyBtn.dataset.copy;
+      copyText(dayText(current(), d, team), document.getElementById(`cp-${d}`) || document.getElementById('dg-hub-status'));
+      return;
+    }
+    if (target.closest('[data-copy-table]')) {
+      copyText(standingsText(current()), document.getElementById('cp-table') || document.getElementById('dg-hub-status'));
+      return;
+    }
+    if (target.closest('[data-copy-chpc]')) {
+      copyText(chpcFixturesText(current()), document.getElementById('dg-hub-status'));
+      return;
+    }
+    if (target.closest('[data-copy-url]')) {
+      copyText(`https://chingkheihunba.club/dgar26/`, document.getElementById('dg-hub-status'));
+      return;
+    }
+  });
+
+  // Follow combobox
+  let active = -1;
+  let shown: string[] = [];
+  const q = () => document.getElementById('tn-team-q') as HTMLInputElement | null;
+  const listEl = () => document.getElementById('tn-team-list') as HTMLUListElement | null;
+  function openList() {
+    const input = q(), ul = listEl();
+    if (!input || !ul) return;
+    const typed = input.value === team ? '' : input.value;
+    shown = findTeams(fixture, typed);
+    active = typed && shown.length ? 0 : -1;
+    const s = typed.trim();
+    const mark = (name: string) => {
+      if (!s) return esc(name);
+      const n = name.toLowerCase(), k = s.toLowerCase();
+      let idx = n.startsWith(k) ? 0 : -1;
+      const re = /[\s–&-]+/g;
+      let m: RegExpExecArray | null;
+      while (idx < 0 && (m = re.exec(n))) { const at = m.index + m[0].length; if (n.startsWith(k, at)) idx = at; }
+      if (idx < 0) return esc(name);
+      return `${esc(name.slice(0, idx))}<b>${esc(name.slice(idx, idx + s.length))}</b>${esc(name.slice(idx + s.length))}`;
+    };
+    ul.innerHTML = shown.length
+      ? shown.map((name, i) => `<li role="option" id="tn-opt-${i}" data-team="${esc(name)}" aria-selected="${i === active}">${mark(name)}</li>`).join('')
+      : `<li class="none" role="presentation">No team starts with “${esc(s)}”</li>`;
+    ul.hidden = false;
+    input.setAttribute('aria-expanded', 'true');
+    input.setAttribute('aria-activedescendant', active >= 0 ? `tn-opt-${active}` : '');
+  }
+  function closeList(restore = true) {
+    const input = q(), ul = listEl();
+    if (ul) ul.hidden = true;
+    if (input) { input.setAttribute('aria-expanded', 'false'); input.removeAttribute('aria-activedescendant'); if (restore) input.value = team; }
+  }
+  function move(step: number) {
+    const ul = listEl();
+    if (!ul || !shown.length) return;
+    active = (active + step + shown.length) % shown.length;
+    ul.querySelectorAll('li[role=option]').forEach((li, i) => li.setAttribute('aria-selected', String(i === active)));
+    ul.querySelector(`#tn-opt-${active}`)?.scrollIntoView({ block: 'nearest' });
+    q()?.setAttribute('aria-activedescendant', `tn-opt-${active}`);
+  }
+  root.addEventListener('focusin', (e) => { if ((e.target as HTMLElement).id === 'tn-team-q') { (e.target as HTMLInputElement).select(); openList(); } });
+  root.addEventListener('input', (e) => { if ((e.target as HTMLElement).id === 'tn-team-q') openList(); });
+  root.addEventListener('keydown', (e) => {
+    if ((e.target as HTMLElement).id !== 'tn-team-q') return;
+    if (e.key === 'ArrowDown') { e.preventDefault(); if (listEl()?.hidden) openList(); else move(1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); move(-1); }
+    else if (e.key === 'Enter') { e.preventDefault(); const pick = shown[active >= 0 ? active : 0]; if (pick) { closeList(false); setTeam(pick); } }
+    else if (e.key === 'Escape') { closeList(); (e.target as HTMLInputElement).blur(); }
+  });
+  root.addEventListener('mousedown', (e) => {
+    const li = (e.target as HTMLElement).closest('li[data-team]') as HTMLElement | null;
+    if (!li) return;
+    e.preventDefault();
+    closeList(false);
+    setTeam(li.dataset.team || '');
+  });
+  root.addEventListener('focusout', (e) => { if ((e.target as HTMLElement).id === 'tn-team-q') setTimeout(() => closeList(), 120); });
+
+  setHeaderOffset();
+  window.addEventListener('resize', setHeaderOffset);
+  draw();
+  refresh();
+  let tick = 0;
+  setInterval(() => {
+    tick++;
+    if (document.visibilityState !== 'visible') return;
+    const ongoing = current().matches.some((m) => m.status === 'live');
+    if (ongoing || tick % 4 === 0) refresh();
+  }, 30_000);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') refresh(); });
+</script>
